@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; background:#f6f6f6; padding:20px;">
+
+<div style="max-width:600px; margin:auto; background:white; padding:20px;">
+  <h2>🎉 Order Confirmed</h2>
+
+  <p>Thank you for your order!</p>
+
+  <p><strong>Order ID:</strong> {{ purchase_id }}</p>
+
+  <table width="100%" cellpadding="10" cellspacing="0" border="0">
+    {% for item in cart %}
+    <tr>
+      <td width="80">
+        <img src="https://kaylakiddiesstore.com/static/assets/img/{{ item.image }}"
+             width="70"
+             style="border-radius:6px;">
+      </td>
+      <td>
+        <strong>{{ item.name }}</strong><br>
+        Qty: {{ item.quantity }}
+      </td>
+      <td align="right">
+        ₦{{ (item.price | int) * (item.quantity | int) }}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <hr>
+
+  <p style="font-size:18px;">
+    <strong>Total: ₦{{ amount }}</strong>
+  </p>
+
+  <p>We’ll notify you once your order is shipped 🚚</p>
+</div>
+
+</body>
+</html>

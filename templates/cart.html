@@ -1,0 +1,162 @@
+{% include "header.html" %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+
+<div class="container py-5">
+    <h1 class="mb-5">Your Shopping Cart</h1>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="flash" style="color:firebrick;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="row">
+
+        <!-- LEFT SIDE -->
+        <div class="col-lg-8">
+
+            <div class="card mb-4">
+                <div class="card-body">
+
+                    <!-- Guest Cart (LocalStorage) -->
+                    {% if not logged_in %}
+                        <div id="cartItems"></div>
+                    {% endif %}
+
+                    <!-- Logged-in Cart (Server) -->
+                    {% if logged_in %}
+
+                        {% if cart_items|length == 0 %}
+                            <p>Your cart is empty</p>
+                        {% else %}
+
+                            {% for item in cart_items %}
+                            <div class="row mb-3 cart-row">
+
+                                <div class="col-md-3">
+                                    <img src="{{ url_for('static', filename='assets/img/' ~ item.user_item.img_url) }}"
+                                         class="img-fluid rounded"
+                                         style="object-fit:cover;">
+                                </div>
+
+                                <div class="col-md-5">
+                                    <h5>{{ item.user_item.name }}</h5>
+                                    <p class="text-muted">Category: {{ item.user_item.category }}</p>
+                                    <p class="text-muted">
+                                        Variant: {{ item.variant.color }} - {{ item.variant.size }}
+                                    </p>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="input-group">
+                                        <a href="{{ url_for('dec', id=item.id) }}"
+                                           class="btn btn-outline-secondary btn-sm">-</a>
+
+                                        <input type="text"
+                                               class="form-control form-control-sm text-center"
+                                               value="{{ item.quantity }}"
+                                               readonly>
+
+                                        <a href="{{ url_for('inc', id=item.id) }}"
+                                           class="btn btn-outline-secondary btn-sm">+</a>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2 text-end">
+                                    <p class="fw-bold">
+                                        ₦{{ "{:,}".format(item.user_item.price) }}
+                                    </p>
+
+                                    <a href="{{ url_for('delete', id=item.id) }}"
+                                       class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+                            <hr>
+                            {% endfor %}
+
+                        {% endif %}
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <!-- Continue Shopping -->
+            <div class="text-start mb-4">
+                <a href="{{ url_for('home') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Continue Shopping
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="col-lg-4">
+
+            <!-- Summary -->
+            <div id="summary" class="card">
+
+                {% if logged_in %}
+
+                <div class="card-body">
+                    <h5 class="card-title mb-4">Order Summary</h5>
+
+                    {% set total = namespace(value=0) %}
+                    {% for item in cart_items %}
+                        {% set total.value = total.value + (item.quantity * item.user_item.price) %}
+                    {% endfor %}
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Subtotal</span>
+                        <span>₦{{ "{:,}".format(total.value) }}</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <strong>Total</strong>
+                        <strong>₦{{ "{:,}".format(total.value) }}</strong>
+                    </div>
+
+                    <a href="{{ url_for('checkout') }}"
+                       class="btn btn-primary w-100">
+                        Proceed to Checkout
+                    </a>
+                </div>
+
+                {% endif %}
+            </div>
+
+            <!-- Promo Code -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Apply Promo Code</h5>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Enter promo code">
+                        <button class="btn btn-outline-secondary" type="button">Apply</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% include "footer.html" %}
+
+{% if not logged_in %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    displayCartItems(getCart());
+    updateCartBadge(getCart());
+    sumCart(getCart());
+});
+</script>
+{% endif %}

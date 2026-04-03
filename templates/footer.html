@@ -1,0 +1,73 @@
+<!-- Footer -->
+<section class="bg-dark text-white mt-5">
+  <div class="container">
+    <footer class="py-5">
+
+      <div class="row">
+
+        <!-- CONTACT SECTION -->
+        <div class="col-12 col-md-6 mb-4">
+          <h5>CONTACT US</h5>
+
+          <ul class="nav flex-column">
+
+            <li class="nav-item mb-2">
+              📞 +234 816 030 2378
+            </li>
+
+            <li class="nav-item mb-2">
+              📍 Suite 9 Annuva Mall, Chevron Alternative Route,
+              Lekki, Lagos, Nigeria
+            </li>
+
+            <li class="nav-item mb-2 d-flex gap-3">
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/kaylakiddies_store?igsh=MXVjdzc3dzExNXV6ag=="
+                 class="text-white"
+                 target="_blank"
+                 rel="noopener">
+                Instagram
+              </a>
+
+              <!-- WhatsApp -->
+              <a href="https://wa.me/2348160302378"
+                 class="text-white"
+                 target="_blank"
+                 rel="noopener">
+                WhatsApp
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM STRIP -->
+      <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+
+        <p class="mb-2 mb-sm-0">
+          © {{ current_year or 2026 }} Kayla Kiddies Store.
+          All rights reserved.
+        </p>
+
+        <ul class="list-unstyled d-flex align-items-center">
+          <li>
+            <img src="{{ url_for('static', filename='assets/img/paystack.png') }}"
+                 width="200"
+                 height="50"
+                 alt="Paystack Payments">
+          </li>
+        </ul>
+
+      </div>
+
+    </footer>
+  </div>
+</section>
+
+<!-- Custom JS -->
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+
+</body>
+</html>

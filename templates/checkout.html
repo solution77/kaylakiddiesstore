@@ -1,0 +1,150 @@
+{% include 'header.html'%}
+<body class="bg-body-tertiary">
+
+<div class="container">
+    <main>
+        <div class="py-5 text-center">
+            {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                      {% for message in messages %}
+                        <p class="flash" style="color:firebrick;">{{ message }}</p>
+                      {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            <h1 class="h2">Checkout form</h1>
+        </div>
+        <div class="row g-5">
+            <div class="col-md-5 col-lg-4 order-md-last"><h4
+                    class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-primary">Your cart</span>
+                <span class="badge bg-primary rounded-pill cart-badge-js">0</span></h4>
+                <ul class="list-group mb-3" id="endSummary">
+                </ul>
+
+            </div>
+            <div class="col-md-7 col-lg-8"><h4 class="mb-3">Billing address</h4>
+                <form class="needs-validation" novalidate="" id="checkoutForm">
+                      <input type="hidden" id="csrf_token" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="row g-3">
+                        <div class="col-sm-6"><label for="firstName" class="form-label">First name</label> <input
+                                type="text" class="form-control" name="firstName" id="firstName" placeholder="" value="" required="">
+                            <div class="invalid-feedback">
+                                Valid first name is required.
+                            </div>
+                        </div>
+                        <div class="col-sm-6"><label for="lastName" class="form-label">Last name</label> <input
+                                type="text" class="form-control" name="lastName" id="lastName" placeholder="" value="" required="">
+                            <div class="invalid-feedback">
+                                Valid last name is required.
+                            </div>
+                        </div>
+                        <div class="col-12"><label for="email" class="form-label">Email</label>
+                            <div class="input-group has-validation">
+                            <input type="email" class="form-control" name="email" id="email" placeholder="you@example.com" required="">
+                                <div class="invalid-feedback">
+                                    Please enter a valid email address for shipping updates.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12"><label for="phone" class="form-label">Phone (Whatsapp preferably)</label>
+                            <div class="input-group has-validation">
+                            <input type="tel" class="form-control" name="phone" id="phone" placeholder="" required="">
+                                <div class="invalid-feedback">
+                                    Please enter a valid phone number for shipping updates.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12"><label for="address" class="form-label">Address</label> <input type="text" class="form-control" id="address" placeholder="1234 Main St" required="" name="address">
+                            <div class="invalid-feedback">
+                                Please enter your shipping address.
+                            </div>
+                        </div>
+                        <div class="col-md-5"><label for="country" class="form-label">Country</label> <select
+                                class="form-select" id="country" name="country" required="">
+                            <option value="">Choose...</option>
+                            <option>Nigeria</option>
+                        </select>
+                            <div class="invalid-feedback">
+                                Please select a valid country.
+                            </div>
+                        </div>
+                        <div class="col-md-4"><label for="state" class="form-label">State</label> <select
+                                class="form-select" id="state" name="state" required="">
+                            <option value="">Choose...</option>
+                            <option>Lagos</option>
+                            <option>Abia</option>
+                            <option>Akwa Ibom</option>
+                            <option>Anambra</option>
+                            <option>Bayelsa</option>
+                            <option>Cross River</option>
+                            <option>Delta</option>
+                            <option>Ebonyi</option>
+                            <option>Edo</option>
+                            <option>Ekiti</option>
+                            <option>Enugu</option>
+                            <option>Imo</option>
+                            <option>Kaduna</option>
+                            <option>Kano</option>
+                            <option>Katsina</option>
+                            <option>Kogi</option>
+                            <option>Kwara</option>
+                            <option>Niger</option>
+                            <option>Ogun</option>
+                            <option>Ondo</option>
+                            <option>Osun</option>
+                            <option>Oyo</option>
+                            <option>Plateau</option>
+                            <option>Rivers</option>
+                            <option>Sokoto</option>
+                            <option>Taraba</option>
+                        </select>
+                            <div class="invalid-feedback">
+                                Please provide a valid state.
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-dark w-100 d-flex align-items-center justify-content-center py-2 my-4" type="submit" >
+                    <img src="../static/assets/img/paylogo.png"
+                    alt="Paystack Logo"
+                    style="height: 24px; margin-right: 10px;">
+                    <span>Pay With Paystack</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer class="my-5 pt-5 text-body-secondary text-center text-small"><p class="mb-1">©2026 KaylaKiddiesStore</p>
+        <ul class="list-inline">
+            <li class="list-inline-item"><a href="#">Privacy</a></li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item"><a href="#">Support</a></li>
+        </ul>
+    </footer>
+</div>
+<script src="/docs/5.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        class="astro-vvvwv3sm"></script>
+
+</body>
+{% include 'footer.html'%}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = {{ 'true' if logged_in else 'false'}};
+
+            const cart = isLoggedIn? {{ server_cart|tojson|safe if logged_in else '[]'}} : (JSON.parse(localStorage.getItem('cart')) || []);
+
+            updateCartBadge(cart);
+            checkoutDisplay(cart);
+
+            const form = document.getElementById("checkoutForm");
+            if (form) {
+                form.addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    sendForm(cart);
+                });
+            }
+        });
+</script>

@@ -1,0 +1,109 @@
+{% include "header.html" %}
+
+<section class="py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="row gx-4 gx-lg-5 align-items-center">
+
+            <!-- Product Image -->
+            <div class="col-md-6">
+                <img class="card-img-top mb-5 mb-md-0"
+                     src="{{ url_for('static', filename='assets/img/' ~ item.img_url) }}"
+                     alt="{{ item.name }}">
+            </div>
+
+            <!-- Product Details -->
+            <div class="col-md-6">
+
+<!--                <div class="small mb-1">SKU: BST-{{ item.id }}</div>-->
+
+                <h1 class="display-5 fw-bolder">{{ item.name }}</h1>
+
+                <div class="fs-5 mb-4">
+                    <span>₦{{ "{:,}".format(item.price) }}</span>
+                </div>
+
+                <!-- Variant Select -->
+                <select id="variantSelect" class="form-select mb-3">
+                    <option value="" selected>Select size / color</option>
+                    {% for v in item.variants %}
+                        <option value="{{ v.id }}">
+                            {{ v.size }} - {{ v.color }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <!-- Quantity + Button -->
+                <div class="d-flex">
+
+                    <input id="inputQuantity"
+                           name="quantity"
+                           class="form-control text-center me-3"
+                           type="number"
+                           min="1"
+                           value="1"
+                           style="max-width: 4rem" />
+
+                    {% if current_user.is_authenticated %}
+
+                        <!-- Logged In → Server Cart -->
+                        <button type="button"
+                                class="btn btn-outline-dark flex-shrink-0"
+                                onclick="goToCart({{ item.id }})">
+                            <i class="bi-cart-fill me-1"></i>
+                            Add to cart
+                        </button>
+
+                    {% else %}
+
+                        <!-- Guest → LocalStorage Cart -->
+                        <button type="button"
+                                class="btn btn-outline-dark flex-shrink-0"
+                                onclick='handleAddToCart(
+                                    {{ item.id }},
+                                    {{ item.name | tojson }},
+                                    {{ item.img_url | tojson }},
+                                    {{ item.category | tojson }},
+                                    {{ item.price }}
+                                )'>
+                            <i class="bi-cart-fill me-1"></i>
+                            Add to cart
+                        </button>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include "footer.html" %}
+
+{% if current_user.is_authenticated %}
+<script>
+function goToCart(itemId) {
+    const variant = document.getElementById('variantSelect').value;
+    if (!variant) {
+        alert("Please select a size/color first.");
+        return;
+    }
+
+    const qty = document.getElementById('inputQuantity').value;
+
+    window.location.href =
+        `/cart?id=${itemId}&qty=${qty}&variant=${variant}`;
+    alert("Added to Cart!")
+}
+</script>
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+
+{% if not logged_in %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    updateCartBadge(getCart());
+});
+</script>
+{% endif %}

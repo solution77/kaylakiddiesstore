@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kayla Kiddies Store</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<nav id="mainNav" class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+  <div class="container-fluid">
+
+    <!-- LOGO -->
+    <a class="navbar-brand" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='assets/img/IMG_7850.jpg') }}"
+           alt="Kayla Kiddies Logo"
+           width="30"
+           height="30"
+           class="rounded-circle">
+    </a>
+
+    <!-- TOGGLER -->
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV ITEMS -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <!-- HOME -->
+        <li class="nav-item">
+          <a class="nav-link"
+             href="{{ url_for('home') }}">
+             Home
+          </a>
+        </li>
+
+        <!-- LOGIN ICON (ONLY IF NOT LOGGED IN) -->
+        {% if not current_user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link"
+             href="{{ url_for('login') }}">
+            <svg width="25" height="26" viewBox="0 0 25 26" fill="none">
+              <circle cx="12.5" cy="13" r="12.5" fill="purple"/>
+              <path d="M18.1663 19.375V17.9583C18.1663 17.2069 17.8678 16.4862
+                       17.3364 15.9549C16.8051 15.4235 16.0844 15.125 15.3329 15.125H9.66628
+                       C8.91483 15.125 8.19416 15.4235 7.66281 15.9549C7.13146 16.4862
+                       6.83295 17.2069 6.83295 17.9583V19.375"
+                    stroke="white"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+              <path d="M12.5004 12.2917C14.0652 12.2917 15.3337 11.0231
+                       15.3337 9.45833C15.3337 7.89353 14.0652 6.625 12.5004 6.625
+                       C10.9356 6.625 9.66705 7.89353 9.66705 9.45833C9.66705 11.0231
+                       10.9356 12.2917 12.5004 12.2917Z"
+                    stroke="white"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        {% endif %}
+
+        <!-- CURRENCY (STATIC FOR NOW) -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle"
+             href="#"
+             role="button"
+             data-bs-toggle="dropdown">
+            <img src="{{ url_for('static', filename='assets/img/ngnflag.png') }}"
+                 width="30"
+                 height="24"
+                 alt="NGN Flag">
+            NGN
+          </a>
+
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" href="#">
+                <img src="{{ url_for('static', filename='assets/img/ngnflag.png') }}"
+                     width="20">
+                NGN - Naira
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- CART -->
+        <li class="nav-item">
+          <a class="nav-link position-relative"
+             href="{{ url_for('cart') }}">
+
+            <!-- Cart Icon -->
+            <svg width="21" height="22" viewBox="0 0 21 22" fill="none">
+              <path d="M17 20c.5 0 .9-.4.9-.9s-.4-.9-.9-.9-.9.4-.9.9.4.9.9.9Z"
+                    stroke="black"/>
+              <path d="M7.7 20c.5 0 .9-.4.9-.9s-.4-.9-.9-.9-.9.4-.9.9.4.9.9.9Z"
+                    stroke="black"/>
+              <path d="M1 2h3l2 11c.1.4.3.7.6 1 .3.2.7.3 1.1.3h8c.4 0 .8-.1 1.1-.3.3-.3.5-.6.6-1l1.3-7H5"
+                    stroke="black"/>
+            </svg>
+
+            <!-- CART COUNT -->
+            {% if current_user.is_authenticated %}
+                <span class="badge bg-dark text-white ms-1 rounded-pill">
+                    {{ cart_count or 0 }}
+                </span>
+            {% else %}
+                <span class="badge bg-dark text-white ms-1 rounded-pill cart-badge-js" id="cart-count">
+                  0
+                </span>
+            {% endif %}
+
+          </a>
+        </li>
+
+        <!-- LOGOUT -->
+        {% if current_user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link"
+             href="{{ url_for('order_history') }}">
+            <i class="bi bi-bag-check"></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link"
+             href="{{ url_for('logout') }}">
+             Logout
+          </a>
+        </li>
+        {%else%}
+        <li class="nav-item">
+          <a class="nav-link"
+             href="{{ url_for('guest_orders') }}">
+            <i class="bi bi-search fs-5 text-dark"></i>
+          </a>
+        </li>
+        {% endif %}
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>

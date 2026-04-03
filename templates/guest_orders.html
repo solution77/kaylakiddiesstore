@@ -1,0 +1,56 @@
+{% include 'header.html'%}
+
+<div class="container mt-5" style="max-width:600px;">
+    <h3 class="mb-4">Track Your Order</h3>
+
+    <form method="POST" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label>Email</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Order Reference (Optional)</label>
+            <input type="text" name="reference" class="form-control">
+        </div>
+
+        <button class="btn btn-dark w-100">Search</button>
+    </form>
+
+    {% if error %}
+        <div class="alert alert-danger mt-3">{{ error }}</div>
+    {% endif %}
+</div>
+
+{% if orders %}
+<div class="container mt-5">
+    {% for order in orders %}
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header d-flex justify-content-between">
+                <span><strong>Ref:</strong> {{ order.reference }}</span>
+                <span>{{ to_wat(order.created_at).strftime("%d %b %Y, %I:%M %p") }}</span>
+            </div>
+
+            <ul class="list-group list-group-flush">
+                {% for item in order.items %}
+                <li class="list-group-item d-flex align-items-center">
+                    <img src="{{ url_for('static', filename='assets/img/' + item.item_image) }}"
+                         width="60" class="me-3 rounded">
+                    <div>
+                        <strong>{{ item.item_name }}</strong><br>
+                        Qty: {{ item.quantity }} |
+                        ₦{{ "{:,.0f}".format(item.price) }}
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+
+            <div class="card-footer text-end">
+                <strong>Total: ₦{{ "{:,.0f}".format(order.amount) }}</strong>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
