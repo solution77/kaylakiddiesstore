@@ -33,6 +33,8 @@ headers = {
 }
 
 app = Flask(__name__)
+application = app
+
 app.config['SECRET_KEY'] = secret_key
 Bootstrap5(app)
 csrf = CSRFProtect(app)
